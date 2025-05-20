@@ -1,0 +1,77 @@
+import React, { useEffect, useState } from 'react';
+import { AuthContext } from './AuthContext';
+import { auth } from '../firebase/firebase.init';
+import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from 'firebase/auth';
+
+const googleProvider = new GoogleAuthProvider();
+
+const AuthProvider = ({ children }) => {
+    const [user, setUser] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    console.log(user);
+
+    //create user
+    const createUser = (email, password) => {
+        setLoading(true);
+        return createUserWithEmailAndPassword(auth, email, password);
+    }
+
+    //login user
+    const signinUser = (email, password) => {
+        setLoading(true);
+        return signInWithEmailAndPassword(auth, email, password);
+    }
+
+    //update user
+    const updateUser = (profile) => {
+        // setLoading(true);
+        return updateProfile(auth.currentUser, profile);
+    }
+
+    //sign in with google
+    const googleSignIn = () => {
+        setLoading(true);
+        return signInWithPopup(auth, googleProvider);
+    }
+
+    //user logout
+    const userLogout = () => {
+        // setLoading(true);
+        return signOut(auth);
+    }
+
+    //observer
+    useEffect(() => {
+        const unSubscribe = onAuthStateChanged(auth, (currentUser) => {
+            console.log('user in onauthstate change', currentUser);
+            setUser(currentUser);
+            setLoading(false);
+        })
+
+        return () => {
+            unSubscribe();
+        }
+    }, [])
+
+
+
+    const userInfo = {
+        createUser,
+        updateUser,
+        signinUser,
+        userLogout,
+        user,
+        setUser,
+        loading,
+        googleSignIn
+    }
+
+    return (
+        <AuthContext value={userInfo}>
+            {children}
+        </AuthContext>
+    );
+};
+
+export default AuthProvider;
