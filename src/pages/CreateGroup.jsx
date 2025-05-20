@@ -1,5 +1,6 @@
-import React, { use } from 'react';
+import React, { use, useState } from 'react';
 import { AuthContext } from '../contexts/AuthContext';
+import Swal from 'sweetalert2';
 
 const CreateGroup = () => {
     const { user } = use(AuthContext);
@@ -13,6 +14,30 @@ const CreateGroup = () => {
         const formdata = new FormData(form);
         const newGroup = Object.fromEntries(formdata.entries());
         console.log(newGroup);
+
+        fetch('http://localhost:3000/groups', {
+            method: 'POST',
+            headers: {
+                'content-type': 'application/json'
+            },
+            body: JSON.stringify(newGroup)
+
+        })
+            .then(res => res.json())
+            .then(data => {
+                if (data.insertedId) {
+                    Swal.fire({
+
+                        icon: "success",
+                        title: "Your Group has been created",
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+                }
+                console.log('after adding to db', data);
+
+            })
+
     }
     return (
         <div>
@@ -47,7 +72,7 @@ const CreateGroup = () => {
                                 <option value="Running">Running</option>
                                 <option value="Cooking">Cooking</option>
                                 <option value="Reading">Reading</option>
-                                <option value="Gaming">Foot Ball</option>
+                                <option value="Gaming">Gaming</option>
                             </select>
                         </fieldset>
 
@@ -84,14 +109,14 @@ const CreateGroup = () => {
                         {/* User Name */}
                         <fieldset className="fieldset">
                             <legend className="fieldset-legend">User Name</legend>
-                            <input type="text" name='userName' value={user?.displayName}
+                            <input type="text" name='userName' readOnly value={user?.displayName || ''}
                                 className="input w-full" placeholder="User Name" />
                         </fieldset>
 
                         {/* User Email */}
                         <fieldset className="fieldset">
                             <legend className="fieldset-legend">User Email</legend>
-                            <input type="text" name='userEmail' value={user?.email}
+                            <input type="text" name='userEmail' readOnly value={user?.email || ''}
                                 className="input w-full" placeholder="User Email" />
                         </fieldset>
 
