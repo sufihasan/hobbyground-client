@@ -8,6 +8,7 @@ import Groups from "../pages/Groups";
 import MyGroup from "../pages/MyGroup";
 import UpdateGroup from "../pages/UpdateGroup";
 import { FaEarListen } from "react-icons/fa6";
+import GroupDetails from "../pages/GroupDetails";
 
 const router = createBrowserRouter([
     {
@@ -45,6 +46,11 @@ const router = createBrowserRouter([
                 path: '/updateGroup/:id',
                 loader: ({ params }) => fetch(`http://localhost:3000/groups/${params.id}`),
                 Component: UpdateGroup
+            },
+            {
+                path: '/group/:id',
+                loader: ({ params }) => fetch(`http://localhost:3000/groups/${params.id}`),
+                Component: GroupDetails
             }
         ]
     },

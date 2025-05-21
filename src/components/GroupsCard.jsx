@@ -1,7 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router';
 
 const GroupsCard = ({ group }) => {
-    const { groupName, photo, description, startDate } = group;
+    const { groupName, photo, description, startDate, _id } = group;
     return (
         <div className="card bg-base-100 w-96 shadow-sm">
             <figure>
@@ -15,7 +16,9 @@ const GroupsCard = ({ group }) => {
                 <p>{description}</p>
                 <div className="card-actions justify-between items-center">
                     <p className='font-semibold'>Start at: {startDate}</p>
-                    <button className="btn btn-primary">See More</button>
+                    <Link to={`/group/${_id}`}>
+                        <button className="btn btn-primary">See More</button>
+                    </Link>
                 </div>
             </div>
         </div>
