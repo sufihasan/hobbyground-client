@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLoaderData } from 'react-router';
 import { AuthContext } from '../contexts/AuthContext';
+import Swal from 'sweetalert2';
 
 const UpdateGroup = () => {
     const loadedGroup = useLoaderData();
@@ -12,7 +13,34 @@ const UpdateGroup = () => {
 
     const handleUpdateGroup = (e) => {
         e.preventDefault();
-        console.log('clk updd');
+        // console.log('clk updd');
+        const form = e.target;
+        const formData = new FormData(form);
+
+        const updatedGroup = Object.fromEntries(formData.entries());
+        console.log(updatedGroup);
+
+        fetch(`http://localhost:3000/groups/${_id}`, {
+            method: 'PUT',
+            headers: {
+                'content-type': 'application/json'
+            },
+            body: JSON.stringify(updatedGroup)
+        })
+            .then(res => res.json())
+            .then(data => {
+                // console.log(data);
+                if (data.modifiedCount) {
+                    Swal.fire({
+
+                        icon: "success",
+                        title: "Your Group has been updated",
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+                }
+            })
+
     }
 
     return (
