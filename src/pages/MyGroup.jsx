@@ -1,5 +1,5 @@
 import React, { use, useEffect, useState } from 'react';
-import { useLoaderData } from 'react-router';
+import { Link, useLoaderData } from 'react-router';
 import { AuthContext } from '../contexts/AuthContext';
 import Swal from 'sweetalert2';
 
@@ -106,7 +106,9 @@ const MyGroup = () => {
                                 <th className='flex gap-2'>
                                     <div className="join join-vertical gap-2">
                                         {/* <button className="btn join-item">Button</button> */}
-                                        <button className="btn join-item">Update</button>
+                                        <Link to={`/updateGroup/${showGroup?._id}`}>
+                                            <button className="btn join-item">Update</button>
+                                        </Link>
                                         <button onClick={() => handleGroupDelete(showGroup._id)} className="btn join-item">Delete</button>
                                     </div>
                                     {/* <button className="btn  btn-xs">V</button>

@@ -6,6 +6,8 @@ import Register from "../pages/Register";
 import CreateGroup from "../pages/CreateGroup";
 import Groups from "../pages/Groups";
 import MyGroup from "../pages/MyGroup";
+import UpdateGroup from "../pages/UpdateGroup";
+import { FaEarListen } from "react-icons/fa6";
 
 const router = createBrowserRouter([
     {
@@ -14,7 +16,7 @@ const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                loader: () => fetch('http://localhost:3000/groups/latest'),
+                loader: () => fetch('http://localhost:3000/groupsH/latest'),
                 Component: Home
             },
             {
@@ -38,6 +40,11 @@ const router = createBrowserRouter([
                 path: '/myGroups',
                 loader: () => fetch('http://localhost:3000/groups'),
                 Component: MyGroup
+            },
+            {
+                path: '/updateGroup/:id',
+                loader: ({ params }) => fetch(`http://localhost:3000/groups/${params.id}`),
+                Component: UpdateGroup
             }
         ]
     },

@@ -26,7 +26,7 @@ const Home = () => {
             <h1 className='text-3xl font-semibold text-center mt-8'>Ongoing Groups</h1>
             <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 my-5 gap-5'>
                 {
-                    ongoGroups.map(ongoGroup => <GroupsCard
+                    ongoGroups?.map(ongoGroup => <GroupsCard
                         key={ongoGroup._id}
                         group={ongoGroup}
                     ></GroupsCard>)
