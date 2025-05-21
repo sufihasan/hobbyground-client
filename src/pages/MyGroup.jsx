@@ -1,6 +1,7 @@
 import React, { use, useEffect, useState } from 'react';
 import { useLoaderData } from 'react-router';
 import { AuthContext } from '../contexts/AuthContext';
+import Swal from 'sweetalert2';
 
 const MyGroup = () => {
     const { user } = use(AuthContext);
@@ -16,9 +17,47 @@ const MyGroup = () => {
 
     console.log(showGroups);
 
+    const handleGroupDelete = (id) => {
+        // console.log(id);
+
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+
+                fetch(`http://localhost:3000/groups/${id}`, {
+                    method: 'DELETE'
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        // console.log(data);
+                        if (data.deletedCount) {
+
+                            const remaingGrops = showGroups.filter(grp => grp._id !== id);
+                            setShowGroups(remaingGrops);
+
+                            Swal.fire({
+                                title: "Deleted!",
+                                text: "Your Group has been deleted.",
+                                icon: "success"
+                            });
+                        }
+                    })
+
+            }
+        });
+
+    }
+
     return (
-        <div>
-            my groups
+        <div className='mt-8'>
+
 
             <div className="overflow-x-auto">
                 <table className="table">
@@ -29,9 +68,11 @@ const MyGroup = () => {
                                 No
                             </th>
                             <th>Name</th>
-                            <th>Email</th>
-                            <th>Favorite Color</th>
-                            <th></th>
+
+                            <th>Category</th>
+                            <th>Members</th>
+                            <th>Meeting Location</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -58,13 +99,19 @@ const MyGroup = () => {
                                     </div>
                                 </td>
                                 <td>
-                                    {user?.email}
+                                    {showGroup?.category}
                                 </td>
-                                <td>Purple</td>
+                                <td>{showGroup?.maxMembers}</td>
+                                <td>{showGroup?.meetingLocation}</td>
                                 <th className='flex gap-2'>
-                                    <button className="btn  btn-xs">V</button>
+                                    <div className="join join-vertical gap-2">
+                                        {/* <button className="btn join-item">Button</button> */}
+                                        <button className="btn join-item">Update</button>
+                                        <button onClick={() => handleGroupDelete(showGroup._id)} className="btn join-item">Delete</button>
+                                    </div>
+                                    {/* <button className="btn  btn-xs">V</button>
                                     <button className="btn  btn-xs">E</button>
-                                    <button onClick={() => handleUserDelete(user._id)} className="btn  btn-xs">X</button>
+                                    <button onClick={() => handleUserDelete(user._id)} className="btn  btn-xs">X</button> */}
                                 </th>
                             </tr>)
                         }
