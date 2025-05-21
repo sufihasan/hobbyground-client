@@ -86,7 +86,7 @@ const MyGroup = () => {
                                 <td>
                                     <div className="flex items-center gap-3">
                                         <div className="avatar">
-                                            <div className="mask mask-squircle h-12 w-12">
+                                            <div className="mask mask-squircle h-24 w-24">
                                                 <img
                                                     src={showGroup?.photo}
                                                     alt="user photo" />
@@ -111,9 +111,7 @@ const MyGroup = () => {
                                         </Link>
                                         <button onClick={() => handleGroupDelete(showGroup._id)} className="btn join-item">Delete</button>
                                     </div>
-                                    {/* <button className="btn  btn-xs">V</button>
-                                    <button className="btn  btn-xs">E</button>
-                                    <button onClick={() => handleUserDelete(user._id)} className="btn  btn-xs">X</button> */}
+
                                 </th>
                             </tr>)
                         }
