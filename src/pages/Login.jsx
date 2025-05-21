@@ -2,6 +2,7 @@ import React, { use, useState } from 'react';
 import { AuthContext } from '../contexts/AuthContext';
 import { FcGoogle } from 'react-icons/fc';
 import { Link, useLocation, useNavigate } from 'react-router';
+import Swal from 'sweetalert2';
 
 const Login = () => {
     const { signinUser, setUser, googleSignIn } = use(AuthContext);
@@ -23,6 +24,14 @@ const Login = () => {
             .then(result => {
                 console.log(result.user);
                 setUser(result.user);
+
+                Swal.fire({
+                    icon: "success",
+                    title: "Login Successfully",
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+
                 navigate(location?.state || '/');
             }).catch(error => {
                 console.log(error.code);
@@ -36,6 +45,14 @@ const Login = () => {
             .then(result => {
                 // console.log(result);
                 setUser(result.user);
+
+                Swal.fire({
+                    icon: "success",
+                    title: "Login Successfully",
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+
                 navigate(location.state || '/');
             }).catch(error => {
                 console.log(error);
