@@ -31,7 +31,7 @@ const Header = () => {
         <li className='text-xl' >
             <NavLink
                 className={({ isActive }) => isActive ? 'text-black font-semibold  rounded-none' : 'text-gray-600'}
-                to='/bills'>All Groups</NavLink>
+                to='/groups'>All Groups</NavLink>
         </li>
 
         <li className='text-xl' >
@@ -43,7 +43,7 @@ const Header = () => {
         <li className='text-xl'>
             <NavLink
                 className={({ isActive }) => isActive ? 'text-black font-semibold  rounded-none' : 'text-gray-600'}
-                to='/myProfile'>My Groups</NavLink>
+                to='/myGroups'>My Groups</NavLink>
         </li>
 
 

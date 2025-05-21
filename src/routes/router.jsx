@@ -4,6 +4,8 @@ import Root from "../layouts/Root";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import CreateGroup from "../pages/CreateGroup";
+import Groups from "../pages/Groups";
+import MyGroup from "../pages/MyGroup";
 
 const router = createBrowserRouter([
     {
@@ -25,6 +27,16 @@ const router = createBrowserRouter([
             {
                 path: 'createGroup',
                 Component: CreateGroup
+            },
+            {
+                path: 'groups',
+                loader: () => fetch('http://localhost:3000/groups'),
+                Component: Groups
+            },
+            {
+                path: '/myGroups',
+                loader: () => fetch('http://localhost:3000/groups'),
+                Component: MyGroup
             }
         ]
     },
