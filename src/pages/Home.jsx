@@ -1,14 +1,22 @@
 import React from 'react';
-import { useLoaderData } from 'react-router';
+import { Link, useLoaderData } from 'react-router';
 import GroupsCard from '../components/GroupsCard';
 import Slider from '../components/Slider/Slider';
+import { Typewriter } from 'react-simple-typewriter';
+import { FaArrowRight } from 'react-icons/fa';
+import { Tooltip } from 'react-tooltip';
 
 const Home = () => {
     const ongoGroups = useLoaderData();
     console.log(ongoGroups);
+
+
+
+
     return (
         <div>
 
+            {/* slider */}
             <section>
                 <Slider></Slider>
             </section>
@@ -24,6 +32,67 @@ const Home = () => {
                     ></GroupsCard>)
                 }
             </div>
+
+            {/* simple life  */}
+            <section>
+                <div className="hero bg-base-200 p-8 my-10 rounded">
+                    <div className="hero-content w-[90%] flex-col lg:justify-between lg:gap-10 lg:flex-row">
+                        <img
+                            src="https://i.ibb.co/DPvYZSfV/hobbyyy.png"
+                            className="max-w-sm rounded-lg shadow-2xl"
+                        />
+                        <div className=''>
+                            <h1 className="text-5xl font-bold">Life is simple
+                                <span style={{ color: 'blue', fontWeight: 'bold' }}>
+                                    {/* Style will be inherited from the parent element */}
+                                    <Typewriter
+                                        words={[' Fishing', ' Running', ' Booking', ' Cooking', ' Gaming']}
+                                        loop={0}
+                                        cursor
+                                        cursorStyle=''
+                                        typeSpeed={70}
+                                        deleteSpeed={50}
+                                        delaySpeed={1000}
+
+                                    />
+                                </span>
+                            </h1>
+                            <p className="py-6 text-gray-500 text-xl">
+                                Help us promote your hobby, no matter what it might be. Hobby can evergreen our Mind.
+                                {/* Help us promote your hobby, no matter what it might be. Hobby can evergreen our Mind. */}
+                            </p>
+                            <Link to='/createGroup'>
+                                <button className="btn btn-primary">Create Group</button>
+                            </Link>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* why hobby ground */}
+            <section>
+                <div className="hero bg-base-200 py-5 mb-10">
+                    <div className="hero-content text-center">
+                        <div className="max-w-[80%]">
+                            <h1 className="text-5xl font-semibold">Why Hobby Ground?</h1>
+                            <p className="py-6">
+                                Hobby Ground is currently Tralee & the local areas biggest hobby
+                                promoter. People can create and join hobby group, with bigger plans for the future. Our aim is to
+                                provide you with the most informative information for
+                                whatever hobby you are researching, no matter what it might
+                                be.
+                            </p>
+                            <Link to='/groups'>
+                                <button className="btn btn-primary w-20 my-anchor-element"><FaArrowRight size={20} /></button>
+                            </Link>
+                            <Tooltip anchorSelect=".my-anchor-element" place="top">
+                                See All Hobby Groups
+                            </Tooltip>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
         </div>
     );
