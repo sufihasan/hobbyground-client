@@ -41,9 +41,9 @@ const CreateGroup = () => {
     }
     return (
         <div>
-            <div className='text-center w-3/4 mx-auto mt-10'>
-                <h1 className='text-3xl'>Create New Group</h1>
-                <p>It is a long established fact that a reader will be distraceted by the
+            <div className='text-justify md:text-center md:w-3/4 mx-auto mt-10'>
+                <h1 className='text-3xl text-center'>Create New Group</h1>
+                <p className='mt-1'>It is a long established fact that a reader will be distraceted by the
                     readable content of a page when looking at its layout. The point of
                     using Lorem Ipsum is that it has a more-or-less normal distribution
                     of letters, as opposed to using Content here.
