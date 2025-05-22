@@ -85,7 +85,7 @@ const Header = () => {
                     </div>
                     <Link to='/' className='flex'>
                         {/* <img className='w-10 hidden md:flex' src='' alt="" /> */}
-                        <p className="text-3xl font-bold ml-3">Hobby<span className='text-[#227557]'>Ground</span></p>
+                        <p className="md:text-3xl font-bold ml-3 text-2xl">Hobby<span className='text-[#227557]'>Ground</span></p>
                     </Link>
                 </div>
 

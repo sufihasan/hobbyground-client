@@ -35,11 +35,11 @@ const Home = () => {
 
             {/* simple life  */}
             <section>
-                <div className="hero bg-base-200 p-8 my-10 rounded dark:bg-gray-800 dark:text-white">
-                    <div className="hero-content w-[90%] flex-col lg:justify-between lg:gap-10 lg:flex-row">
+                <div className="hero bg-base-200 md:p-8 my-10 rounded dark:bg-gray-800 dark:text-white">
+                    <div className="hero-content md:w-[90%] flex-col lg:justify-between lg:gap-10 lg:flex-row">
                         <img
                             src="https://i.ibb.co/DPvYZSfV/hobbyyy.png"
-                            className="max-w-sm rounded-lg shadow-2xl"
+                            className="w-full md:max-w-sm rounded-lg shadow-2xl"
                         />
                         <div className=''>
                             <h1 className="text-5xl font-bold">Life is simple
