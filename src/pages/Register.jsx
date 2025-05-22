@@ -3,6 +3,7 @@ import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { FcGoogle } from 'react-icons/fc';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../contexts/AuthContext';
+import Swal from 'sweetalert2';
 
 const Register = () => {
     const { createUser, updateUser, setUser } = use(AuthContext);
@@ -52,13 +53,21 @@ const Register = () => {
                         setUser({ ...newUser, displayName: name, photoURL: photo })
                         //navigate to home or desire
 
+                        Swal.fire({
+                            icon: "success",
+                            title: "Register Successfully",
+                            showConfirmButton: false,
+                            timer: 1500
+                        });
+
                         navigate(location?.state || '/');
                     }).catch(error => {
                         console.log('error in userUpdate', error);
-                        // setUser(newUser);
+                        setUser(newUser);
                     })
             }).catch(error => {
                 console.log(error);
+                setErrorMessage(error.message);
             })
 
     }
