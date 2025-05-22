@@ -23,11 +23,11 @@ const GroupDetails = () => {
     return (
         <div>
             <h1 className='text-3xl font-semibold text-center mb-4'>Group Details</h1>
-            <div className="hero bg-base-200 p-3">
+            <div className="hero bg-base-200 md:p-3">
                 <div className="hero-content gap-5 flex-col lg:justify-between lg:flex-row">
                     <img
                         src={photo}
-                        className="w-[40%] h-80 rounded-lg shadow-2xl"
+                        className="md:w-full lg::w-[40%] lg:h-80 rounded-lg shadow-2xl"
                     />
                     <div>
 

@@ -84,10 +84,10 @@ const MyGroup = () => {
                                     {index + 1}
                                 </th>
                                 <td>
-                                    <div className="flex items-center gap-3">
+                                    <div className="flex flex-col md:flex-row items-center gap-3">
                                         <div className="avatar">
                                             <div className="mask mask-squircle h-24 w-24">
-                                                <img
+                                                <img className=''
                                                     src={showGroup?.photo}
                                                     alt="user photo" />
                                             </div>
