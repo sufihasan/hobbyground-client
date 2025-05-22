@@ -9,6 +9,7 @@ import MyGroup from "../pages/MyGroup";
 import UpdateGroup from "../pages/UpdateGroup";
 import { FaEarListen } from "react-icons/fa6";
 import GroupDetails from "../pages/GroupDetails";
+import PrivateRoutes from "./PrivateRoutes";
 
 const router = createBrowserRouter([
     {
@@ -30,7 +31,7 @@ const router = createBrowserRouter([
             },
             {
                 path: 'createGroup',
-                Component: CreateGroup
+                element: <PrivateRoutes><CreateGroup></CreateGroup></PrivateRoutes>
             },
             {
                 path: 'groups',
@@ -40,7 +41,7 @@ const router = createBrowserRouter([
             {
                 path: '/myGroups',
                 loader: () => fetch('http://localhost:3000/groups'),
-                Component: MyGroup
+                element: <PrivateRoutes><MyGroup></MyGroup></PrivateRoutes>
             },
             {
                 path: '/updateGroup/:id',
@@ -50,7 +51,8 @@ const router = createBrowserRouter([
             {
                 path: '/group/:id',
                 loader: ({ params }) => fetch(`http://localhost:3000/groups/${params.id}`),
-                Component: GroupDetails
+                element: <PrivateRoutes><GroupDetails></GroupDetails></PrivateRoutes>
+
             }
         ]
     },
