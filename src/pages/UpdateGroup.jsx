@@ -1,10 +1,12 @@
 import React from 'react';
-import { useLoaderData } from 'react-router';
+import { useLoaderData, useNavigate } from 'react-router';
 import { AuthContext } from '../contexts/AuthContext';
 import Swal from 'sweetalert2';
 
 const UpdateGroup = () => {
+
     const loadedGroup = useLoaderData();
+    const navigate = useNavigate();
     // const { user } = use(AuthContext);
     console.log(loadedGroup);
     const { groupName, photo, description,
@@ -43,6 +45,12 @@ const UpdateGroup = () => {
 
     }
 
+    // if user go incorrect route
+    if (!groupName) {
+        return navigate('*');
+    }
+
+
     return (
         <div>
             <h1 className='text-3xl text-center font-bold'>Update Group</h1>
@@ -62,7 +70,7 @@ const UpdateGroup = () => {
                         {/* Category */}
                         <fieldset className="fieldset">
                             <legend className="fieldset-legend">Category</legend>
-                            <select name="category" className="input w-full" defaultValue={`${category}`}>
+                            <select name="category" className="input w-full" defaultValue={category ? `${category}` : ""}>
                                 <option value="" disabled >— Select a category —</option>
                                 <option value="Drawing">Drawing</option>
                                 <option value="Fishing">Fishing</option>

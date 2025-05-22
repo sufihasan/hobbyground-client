@@ -1,7 +1,10 @@
 import React from 'react';
-import { useLoaderData } from 'react-router';
+import { useLoaderData, useNavigate } from 'react-router';
+import ErrorPage from './ErrorPage';
+
 
 const GroupDetails = () => {
+    const navigate = useNavigate();
     const loadedData = useLoaderData();
     const { groupName, photo, description,
         startDate, category, meetingLocation,
@@ -9,6 +12,12 @@ const GroupDetails = () => {
     // const { groupName } = loadedData;
     console.log(groupName);
     // console.log(loadedData);
+
+    // if user go incorrect route
+    if (!groupName) {
+        return navigate('*');
+    }
+
     return (
         <div>
             <h1 className='text-3xl font-semibold text-center mb-4'>Group Details</h1>

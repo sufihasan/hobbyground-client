@@ -10,15 +10,19 @@ import UpdateGroup from "../pages/UpdateGroup";
 import { FaEarListen } from "react-icons/fa6";
 import GroupDetails from "../pages/GroupDetails";
 import PrivateRoutes from "./PrivateRoutes";
+import ErrorPage from "../pages/ErrorPage";
+import Loading from "../pages/Loading";
 
 const router = createBrowserRouter([
     {
         path: "/",
         element: <Root></Root>,
+        errorElement: <ErrorPage></ErrorPage>,
         children: [
             {
                 index: true,
                 loader: () => fetch('http://localhost:3000/groupsH/latest'),
+                hydrateFallbackElement: <Loading></Loading>,
                 Component: Home
             },
             {
@@ -36,11 +40,13 @@ const router = createBrowserRouter([
             {
                 path: 'groups',
                 loader: () => fetch('http://localhost:3000/groups'),
+                hydrateFallbackElement: <Loading></Loading>,
                 Component: Groups
             },
             {
                 path: '/myGroups',
                 loader: () => fetch('http://localhost:3000/groups'),
+                hydrateFallbackElement: <Loading></Loading>,
                 element: <PrivateRoutes><MyGroup></MyGroup></PrivateRoutes>
             },
             {
@@ -51,11 +57,16 @@ const router = createBrowserRouter([
             {
                 path: '/group/:id',
                 loader: ({ params }) => fetch(`http://localhost:3000/groups/${params.id}`),
+                hydrateFallbackElement: <Loading></Loading>,
                 element: <PrivateRoutes><GroupDetails></GroupDetails></PrivateRoutes>
 
             }
         ]
     },
+    {
+        path: '*',
+        element: <ErrorPage></ErrorPage>
+    }
 ]);
 
 export default router;
