@@ -4,6 +4,7 @@ import { FcGoogle } from 'react-icons/fc';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../contexts/AuthContext';
 import Swal from 'sweetalert2';
+import Header from '../components/Header';
 
 const Register = () => {
     const { createUser, updateUser, setUser } = use(AuthContext);
@@ -72,12 +73,11 @@ const Register = () => {
 
     }
 
-    const handleGoogleLogin = () => {
 
-    }
 
     return (
         <div>
+            <Header></Header>
             <div className='p-2 md:p-0'>
                 <div className="card bg-base-100 mt-5 
                         mx-auto w-full max-w-sm
@@ -131,10 +131,10 @@ const Register = () => {
 
                         </form>
 
-                        <button onClick={handleGoogleLogin} className="btn bg-white text-black border-[#e5e5e5]">
+                        {/* <button onClick={handleGoogleLogin} className="btn bg-white text-black border-[#e5e5e5]">
                             <FcGoogle size={20}></FcGoogle>
                             Login with Google
-                        </button>
+                        </button> */}
                         <p>Already Have an Account please <Link className='underline text-blue-500' to='/login'>Login</Link></p>
 
                     </div>

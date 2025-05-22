@@ -1,12 +1,36 @@
-# React + Vite
+# Project Name: HobbyGround
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### purpose:
+HobbyGround is a platform where people can discover and join local hobby-based groups  or create their own.
 
-Currently, two official plugins are available:
+### liveUrl: 
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### key features:
+- User login.
+- user register.
+- Create Group.
+- User logout.
+- Show 6 ongoing group, Home page
+- User can see which groups he created
+- User can update and delete which  group he create.
+- Loading where need.
+- Responsive for Desktop, laptop, tab and mobile device
+- mongo db create , update, delete, put operation.
 
-## Expanding the ESLint configuration
+### Npm packages that i use
+- react router
+- daisyUi
+- react icons
+- tailwinds css
+- React simple typewriter
+- react tooltip
+- firebase
+- swiper js
+- sweet alert 2
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Backend :
+- node js
+- express js
+
+### Database: 
+- Mongodb

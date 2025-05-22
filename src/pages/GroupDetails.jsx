@@ -27,7 +27,7 @@ const GroupDetails = () => {
                 <div className="hero-content gap-5 flex-col lg:justify-between lg:flex-row">
                     <img
                         src={photo}
-                        className="md:w-full lg::w-[40%] lg:h-80 rounded-lg shadow-2xl"
+                        className="md:w-full lg:w-[40%] lg:h-80 rounded-lg shadow-2xl"
                     />
                     <div>
 

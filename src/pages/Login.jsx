@@ -3,6 +3,7 @@ import { AuthContext } from '../contexts/AuthContext';
 import { FcGoogle } from 'react-icons/fc';
 import { Link, useLocation, useNavigate } from 'react-router';
 import Swal from 'sweetalert2';
+import Header from '../components/Header';
 
 const Login = () => {
     const { signinUser, setUser, googleSignIn } = use(AuthContext);
@@ -62,6 +63,7 @@ const Login = () => {
 
     return (
         <div>
+            <Header></Header>
             <div className='p-2 md:p-0 mt-8 md:mt-16 '>
                 <div className="card mx-auto  bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
                     <div className="card-body">

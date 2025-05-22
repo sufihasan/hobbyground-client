@@ -25,14 +25,7 @@ const router = createBrowserRouter([
                 hydrateFallbackElement: <Loading></Loading>,
                 Component: Home
             },
-            {
-                path: 'login',
-                Component: Login
-            },
-            {
-                path: 'register',
-                Component: Register
-            },
+
             {
                 path: 'createGroup',
                 element: <PrivateRoutes><CreateGroup></CreateGroup></PrivateRoutes>
@@ -62,6 +55,14 @@ const router = createBrowserRouter([
 
             }
         ]
+    },
+    {
+        path: 'login',
+        Component: Login
+    },
+    {
+        path: 'register',
+        Component: Register
     },
     {
         path: '*',
