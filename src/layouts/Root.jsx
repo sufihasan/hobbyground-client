@@ -7,7 +7,7 @@ import Loading from '../pages/Loading';
 const Root = () => {
     const { state } = useNavigation();
     return (
-        <div>
+        <div className=''>
             <Header></Header>
             <div className='w-11/12 mx-auto'>
                 {state == 'loading' ? <Loading></Loading> : <Outlet></Outlet>}

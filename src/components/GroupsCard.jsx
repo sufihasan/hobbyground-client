@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 const GroupsCard = ({ group }) => {
     const { groupName, photo, description, startDate, _id } = group;
     return (
-        <div className="card bg-base-100 w-96 shadow-sm">
+        <div className="card bg-base-100 w-96 shadow-sm dark:text-black">
             <figure>
                 <img className='w-full h-56'
                     src={photo}

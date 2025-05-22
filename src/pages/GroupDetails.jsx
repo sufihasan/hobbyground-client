@@ -18,6 +18,8 @@ const GroupDetails = () => {
         return navigate('*');
     }
 
+    const today = new Date().toISOString().split("T")[0];
+
     return (
         <div>
             <h1 className='text-3xl font-semibold text-center mb-4'>Group Details</h1>
@@ -49,8 +51,10 @@ const GroupDetails = () => {
                             <span className='font-semibold'>Description:</span> {description}
                         </p>
 
-
-                        <button className="btn btn-primary">Join Group</button>
+                        {
+                            startDate >= today ? <button className="btn btn-primary">Join Group</button>
+                                : <span className="text-error font-semibold">Group is no longer active</span>
+                        }
 
                     </div>
                 </div>

@@ -14,7 +14,7 @@ const Home = () => {
 
 
     return (
-        <div>
+        <div className='dark:bg-gray-800 dark:text-white'>
 
             {/* slider */}
             <section>
@@ -35,7 +35,7 @@ const Home = () => {
 
             {/* simple life  */}
             <section>
-                <div className="hero bg-base-200 p-8 my-10 rounded">
+                <div className="hero bg-base-200 p-8 my-10 rounded dark:bg-gray-800 dark:text-white">
                     <div className="hero-content w-[90%] flex-col lg:justify-between lg:gap-10 lg:flex-row">
                         <img
                             src="https://i.ibb.co/DPvYZSfV/hobbyyy.png"
@@ -72,7 +72,7 @@ const Home = () => {
 
             {/* why hobby ground */}
             <section>
-                <div className="hero bg-base-200 py-5 mb-10">
+                <div className="hero bg-base-200 py-5 mb-10 dark:bg-gray-800 dark:text-white">
                     <div className="hero-content text-center">
                         <div className="max-w-[80%]">
                             <h1 className="text-5xl font-semibold">Why Hobby Ground?</h1>
