@@ -3,7 +3,7 @@
 ### purpose:
 HobbyGround is a platform where people can discover and join local hobby-based groups  or create their own.
 
-### liveUrl: 
+### liveUrl: https://assign10-bele.web.app/
 
 ### key features:
 - User login.
@@ -16,6 +16,7 @@ HobbyGround is a platform where people can discover and join local hobby-based g
 - Loading where need.
 - Responsive for Desktop, laptop, tab and mobile device
 - mongo db create , update, delete, put operation.
+- view details of groups
 
 ### Npm packages that i use
 - react router
