@@ -21,7 +21,7 @@ const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                loader: () => fetch('http://localhost:3000/groupsH/latest'),
+                loader: () => fetch('https://assign10-b-ele-server.vercel.app/groupsH/latest'),
                 hydrateFallbackElement: <Loading></Loading>,
                 Component: Home
             },
@@ -32,24 +32,24 @@ const router = createBrowserRouter([
             },
             {
                 path: 'groups',
-                loader: () => fetch('http://localhost:3000/groups'),
+                loader: () => fetch('https://assign10-b-ele-server.vercel.app/groups'),
                 hydrateFallbackElement: <Loading></Loading>,
                 Component: Groups
             },
             {
                 path: '/myGroups',
-                loader: () => fetch('http://localhost:3000/groups'),
+                loader: () => fetch('https://assign10-b-ele-server.vercel.app/groups'),
                 hydrateFallbackElement: <Loading></Loading>,
                 element: <PrivateRoutes><MyGroup></MyGroup></PrivateRoutes>
             },
             {
                 path: '/updateGroup/:id',
-                loader: ({ params }) => fetch(`http://localhost:3000/groups/${params.id}`),
+                loader: ({ params }) => fetch(`https://assign10-b-ele-server.vercel.app/groups/${params.id}`),
                 element: <PrivateRoutes><UpdateGroup></UpdateGroup></PrivateRoutes>
             },
             {
                 path: '/group/:id',
-                loader: ({ params }) => fetch(`http://localhost:3000/groups/${params.id}`),
+                loader: ({ params }) => fetch(`https://assign10-b-ele-server.vercel.app/groups/${params.id}`),
                 hydrateFallbackElement: <Loading></Loading>,
                 element: <PrivateRoutes><GroupDetails></GroupDetails></PrivateRoutes>
 

@@ -8,7 +8,7 @@ const UpdateGroup = () => {
     const loadedGroup = useLoaderData();
     const navigate = useNavigate();
     // const { user } = use(AuthContext);
-    console.log(loadedGroup);
+    // console.log(loadedGroup);
     const { groupName, photo, description,
         startDate, category, meetingLocation,
         maxMembers, userName, userEmail, _id } = loadedGroup;
@@ -20,9 +20,9 @@ const UpdateGroup = () => {
         const formData = new FormData(form);
 
         const updatedGroup = Object.fromEntries(formData.entries());
-        console.log(updatedGroup);
+        // console.log(updatedGroup);
 
-        fetch(`http://localhost:3000/groups/${_id}`, {
+        fetch(`https://assign10-b-ele-server.vercel.app/groups/${_id}`, {
             method: 'PUT',
             headers: {
                 'content-type': 'application/json'
@@ -84,10 +84,12 @@ const UpdateGroup = () => {
 
                         {/* Description */}
                         <fieldset className="fieldset">
-                            <legend className="fieldset-legend">Description</legend>
-                            <input type="text" name='description' defaultValue={description}
-                                className="input w-full" placeholder="Description" />
+                            <legend className="fieldset-legend">Photo</legend>
+                            <input type="text" name='photo' defaultValue={photo}
+                                className="input w-full" placeholder="Photo URL" />
                         </fieldset>
+
+
 
                         {/* Meeting Location */}
                         <fieldset className="fieldset">
@@ -128,10 +130,16 @@ const UpdateGroup = () => {
                     </div>
                     <div className='w-10/12 mx-auto'>
                         <fieldset className="fieldset">
-                            <legend className="fieldset-legend">Photo</legend>
-                            <input type="text" name='photo' defaultValue={photo}
-                                className="input w-full" placeholder="Photo URL" />
+                            <legend className="fieldset-legend">Description</legend>
+                            {/* <input type="text" name='description' defaultValue={description}
+                                className="input w-full" placeholder="Description" /> */}
+
+                            <textarea name='description' defaultValue={description}
+                                className="textarea w-full" placeholder="Description">
+
+                            </textarea>
                         </fieldset>
+
                         <input type="submit" className='btn w-full mt-3' value="Update Group" />
                     </div>
                 </form>

@@ -9,7 +9,7 @@ const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    console.log(user);
+    // console.log(user);
 
     //create user
     const createUser = (email, password) => {
@@ -44,7 +44,7 @@ const AuthProvider = ({ children }) => {
     //observer
     useEffect(() => {
         const unSubscribe = onAuthStateChanged(auth, (currentUser) => {
-            console.log('user in onauthstate change', currentUser);
+            // console.log('user in onauthstate change', currentUser);
             setUser(currentUser);
             setLoading(false);
         })

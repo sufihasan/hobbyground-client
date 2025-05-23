@@ -10,7 +10,7 @@ const GroupDetails = () => {
         startDate, category, meetingLocation,
         maxMembers, userName, userEmail } = loadedData;
     // const { groupName } = loadedData;
-    console.log(groupName);
+    // console.log(groupName);
     // console.log(loadedData);
 
     // if user go incorrect route

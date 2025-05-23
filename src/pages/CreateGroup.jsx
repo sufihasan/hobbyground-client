@@ -8,14 +8,14 @@ const CreateGroup = () => {
 
     const handleCreateGroup = (e) => {
         e.preventDefault();
-        console.log('create group clk');
+        // console.log('create group clk');
         const form = e.target;
 
         const formdata = new FormData(form);
         const newGroup = Object.fromEntries(formdata.entries());
-        console.log(newGroup);
+        // console.log(newGroup);
 
-        fetch('http://localhost:3000/groups', {
+        fetch('https://assign10-b-ele-server.vercel.app/groups', {
             method: 'POST',
             headers: {
                 'content-type': 'application/json'
@@ -34,7 +34,7 @@ const CreateGroup = () => {
                         timer: 1500
                     });
                 }
-                console.log('after adding to db', data);
+                // console.log('after adding to db', data);
 
             })
 
@@ -74,12 +74,12 @@ const CreateGroup = () => {
                             </select>
                         </fieldset>
 
-
+                        {/* des */}
                         {/* Description */}
                         <fieldset className="fieldset">
-                            <legend className="fieldset-legend">Description</legend>
-                            <input type="text" name='description'
-                                className="input w-full" placeholder="Description" />
+                            <legend className="fieldset-legend">Photo</legend>
+                            <input type="text" name='photo'
+                                className="input w-full" placeholder="Photo URL" />
                         </fieldset>
 
                         {/* Meeting Location */}
@@ -119,14 +119,19 @@ const CreateGroup = () => {
                         </fieldset>
 
                     </div>
+
+                    {/* pho */}
                     <div className='w-10/12 mx-auto'>
                         <fieldset className="fieldset">
-                            <legend className="fieldset-legend">Photo</legend>
-                            <input type="text" name='photo'
-                                className="input w-full" placeholder="Photo URL" />
+                            <legend className="fieldset-legend">Description</legend>
+                            {/* <input type="text" name='description'
+                                className="input w-full" placeholder="Description" /> */}
+                            <textarea name='description'
+                                className="textarea w-full" placeholder="Description"></textarea>
                         </fieldset>
                         <input type="submit" className='btn w-full mt-3' value="Create Group" />
                     </div>
+
                 </form>
             </div>
 

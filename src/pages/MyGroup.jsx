@@ -7,15 +7,15 @@ const MyGroup = () => {
     const { user } = use(AuthContext);
     const groups = useLoaderData();
     const [showGroups, setShowGroups] = useState();
-    console.log(user?.email);
-    console.log(groups);
+    // console.log(user?.email);
+    // console.log(groups);
 
     useEffect(() => {
         const filterGrops = groups.filter(grp => grp.userEmail == user?.email);
         setShowGroups(filterGrops);
     }, [groups, user?.email])
 
-    console.log(showGroups);
+    // console.log(showGroups);
 
     const handleGroupDelete = (id) => {
         // console.log(id);
@@ -31,7 +31,7 @@ const MyGroup = () => {
         }).then((result) => {
             if (result.isConfirmed) {
 
-                fetch(`http://localhost:3000/groups/${id}`, {
+                fetch(`https://assign10-b-ele-server.vercel.app/groups/${id}`, {
                     method: 'DELETE'
                 })
                     .then(res => res.json())

@@ -8,7 +8,7 @@ import { Tooltip } from 'react-tooltip';
 
 const Home = () => {
     const ongoGroups = useLoaderData();
-    console.log(ongoGroups);
+    // console.log(ongoGroups);
 
 
 

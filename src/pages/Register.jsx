@@ -41,16 +41,16 @@ const Register = () => {
             return;
         }
 
-        console.log(email, password, name, photo);
+        // console.log(email, password, name, photo);
 
         createUser(email, password)
             .then(result => {
-                console.log(result.user);
+                // console.log(result.user);
                 const newUser = result.user;
                 //user update
                 updateUser({ displayName: name, photoURL: photo })
                     .then(() => {
-                        console.log('user update successfully');
+                        // console.log('user update successfully');
                         setUser({ ...newUser, displayName: name, photoURL: photo })
                         //navigate to home or desire
 
@@ -63,11 +63,11 @@ const Register = () => {
 
                         navigate(location?.state || '/');
                     }).catch(error => {
-                        console.log('error in userUpdate', error);
+                        // console.log('error in userUpdate', error);
                         setUser(newUser);
                     })
             }).catch(error => {
-                console.log(error);
+                // console.log(error);
                 setErrorMessage(error.message);
             })
 
