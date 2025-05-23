@@ -40,13 +40,11 @@ const CreateGroup = () => {
 
     }
     return (
-        <div>
+        <div className='w-11/12 mx-auto mb-5'>
             <div className='text-justify md:text-center md:w-3/4 mx-auto mt-10'>
                 <h1 className='text-3xl text-center'>Create New Group</h1>
-                <p className='mt-1'>It is a long established fact that a reader will be distraceted by the
-                    readable content of a page when looking at its layout. The point of
-                    using Lorem Ipsum is that it has a more-or-less normal distribution
-                    of letters, as opposed to using Content here.
+                <p className='mt-1'>As a member you can create group.You can set group information by the blew form.
+                    People can join your group. Now it is easy to make group just a click. Its save time and money.
                 </p>
             </div>
 

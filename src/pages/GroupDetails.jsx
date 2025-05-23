@@ -21,7 +21,7 @@ const GroupDetails = () => {
     const today = new Date().toISOString().split("T")[0];
 
     return (
-        <div>
+        <div className='w-11/12 mx-auto mb-8'>
             <h1 className='text-3xl font-semibold text-center mb-4'>Group Details</h1>
             <div className="hero bg-base-200 md:p-3">
                 <div className="hero-content gap-5 flex-col lg:justify-between lg:flex-row">

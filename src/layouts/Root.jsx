@@ -9,7 +9,7 @@ const Root = () => {
     return (
         <div className=''>
             <Header></Header>
-            <div className='w-11/12 mx-auto'>
+            <div className='min-h-[calc(100vh-330px)]'>
                 {state == 'loading' ? <Loading></Loading> : <Outlet></Outlet>}
             </div>
             <Footer></Footer>

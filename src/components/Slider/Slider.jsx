@@ -21,7 +21,7 @@ const Slider = () => {
     };
 
     return (
-        <div className='w-full md:w-3/4 mx-auto my-5'>
+        <div className='w-full md:w-3/4 mx-auto mb-5 pt-5'>
             <Swiper
                 spaceBetween={30}
                 centeredSlides={true}
