@@ -136,7 +136,7 @@ const Header = () => {
                                     alt="imgs" />
                             </div>
                             <ul tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
-                                <li className='py-3 font-semibold'>{user?.displayName || 'Mr.x'} <br /> {user?.email || 'mr@gmail.com'}  </li>
+                                <li className='py-3 font-semibold dark:text-black'>{user?.displayName} <br /> {user?.email}  </li>
 
                                 <li onClick={handleLogout} className='btn text-left'>Sing out</li>
                             </ul>
